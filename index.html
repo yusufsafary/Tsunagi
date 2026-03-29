@@ -1077,6 +1077,350 @@ footer p {
 ::-webkit-scrollbar-track { background: var(--paper); }
 ::-webkit-scrollbar-thumb { background: var(--mist-light); border-radius: 3px; }
 
+/* SAMPLE RESULTS */
+.samples-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 24px 20px;
+  z-index: 1;
+  position: relative;
+}
+
+.sample-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.sample-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+
+.sample-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 32px var(--shadow);
+}
+
+.sample-card-top {
+  padding: 20px 22px 16px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+}
+
+.sample-card-top::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+}
+
+.sample-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 8px;
+}
+
+.sample-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.sample-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sample-summary {
+  padding: 16px 22px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--mist);
+  border-bottom: 1px solid var(--border);
+}
+
+.sample-flashcard {
+  padding: 14px 22px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.sample-fc-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.sample-fc-q {
+  font-size: 12px;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 6px;
+  line-height: 1.5;
+}
+
+.sample-fc-a {
+  font-size: 12px;
+  color: var(--mist);
+  line-height: 1.5;
+  padding: 8px 10px;
+  background: var(--aged);
+  border-radius: 3px;
+}
+
+.sample-steps {
+  padding: 14px 22px 18px;
+}
+
+.sample-step-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.sample-step-row {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+
+.sample-step-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--red);
+  width: 18px;
+  flex-shrink: 0;
+}
+
+.sample-step-text {
+  font-size: 12px;
+  color: var(--mist);
+  line-height: 1.5;
+}
+
+/* TEAM SECTION */
+.team-section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  z-index: 1;
+  position: relative;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.team-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.team-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px var(--shadow);
+}
+
+.team-card::after {
+  content: attr(data-kanji);
+  position: absolute;
+  bottom: -10px; right: -4px;
+  font-size: 70px;
+  font-family: 'Noto Serif JP', serif;
+  color: rgba(15,13,11,0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.team-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: white;
+  position: relative;
+}
+
+.team-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  z-index: -1;
+}
+
+.team-name {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.team-name-jp {
+  font-size: 11px;
+  color: var(--mist-light);
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+  font-family: 'Space Mono', monospace;
+}
+
+.team-role {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 10px;
+}
+
+.team-bio {
+  font-size: 12px;
+  color: var(--mist);
+  line-height: 1.65;
+}
+
+/* X SOCIAL SECTION */
+.social-strip {
+  max-width: 720px;
+  margin: 0 auto 0;
+  padding: 0 24px 48px;
+  z-index: 1;
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+.x-card {
+  flex: 1;
+  min-width: 260px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.x-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(15,13,11,0.25);
+}
+
+.x-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+.x-handle {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.x-desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: rgba(245,240,232,0.5);
+  letter-spacing: 0.1em;
+  line-height: 1.6;
+}
+
+.x-follow-btn {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 8px 18px;
+  background: var(--red);
+  color: white;
+  border-radius: 3px;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  align-self: flex-start;
+  transition: background 0.2s;
+}
+
+.x-follow-btn:hover { background: var(--red-deep); }
+
+/* ORYNTH BADGE */
+.badge-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 24px 0;
+  z-index: 1;
+  position: relative;
+}
+
+.badge-section-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mist-light);
+}
+
+.badge-section a img {
+  display: block;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.badge-section a:hover img {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
 /* Mobile */
 @media (max-width: 600px) {
   nav { padding: 0 16px; }
@@ -1100,9 +1444,11 @@ footer p {
   </a>
   <ul class="nav-links">
     <li><a href="#how">How It Works</a></li>
+    <li><a href="#samples-section">Examples</a></li>
     <li><a href="#feed-section">My Feed</a></li>
+    <li><a href="#team-section">Team</a></li>
     <li><a href="#about-section">About</a></li>
-    <li><a href="#whitepaper-section">Whitepaper</a></li>
+    <li><a href="https://x.com/tsunagifun" target="_blank" rel="noopener" style="color:var(--red);">✕ @tsunagifun</a></li>
   </ul>
 </nav>
 
@@ -1205,8 +1551,177 @@ footer p {
   </div>
 </div>
 
-<!-- INFO GRID -->
-<div class="info-grid" id="about-section">
+<!-- SAMPLE RESULTS -->
+<div class="samples-section" id="samples-section">
+  <div class="section-header">
+    <h2>See What Tsunagi Creates</h2>
+    <span>real ai output examples</span>
+  </div>
+  <div class="sample-grid">
+
+    <!-- Sample 1: Neural Networks -->
+    <div class="sample-card">
+      <div class="sample-card-top">
+        <div class="sample-label">Example Output</div>
+        <div class="sample-title">Introduction to Neural Networks</div>
+        <div class="sample-tags">
+          <span class="tag">AI</span><span class="tag">deep-learning</span><span class="tag">math</span>
+        </div>
+      </div>
+      <div class="sample-summary">
+        Neural networks are computational models inspired by the human brain. They consist of layers of interconnected nodes (neurons) that process information and learn patterns from data through a process called training.
+      </div>
+      <div class="sample-flashcard">
+        <div class="sample-fc-label">Flashcard 1 of 5</div>
+        <div class="sample-fc-q">What is backpropagation?</div>
+        <div class="sample-fc-a">An algorithm that computes gradients backward through the network to update weights and minimize the loss function during training.</div>
+      </div>
+      <div class="sample-steps">
+        <div class="sample-step-label">Roadmap</div>
+        <div class="sample-step-row"><span class="sample-step-num">01</span><span class="sample-step-text">Linear algebra & calculus basics</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">02</span><span class="sample-step-text">Perceptrons and activation functions</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">03</span><span class="sample-step-text">Backpropagation & gradient descent</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">04</span><span class="sample-step-text">Build a simple classifier with PyTorch</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">05</span><span class="sample-step-text">Deploy your first model to production</span></div>
+      </div>
+    </div>
+
+    <!-- Sample 2: React Hooks -->
+    <div class="sample-card">
+      <div class="sample-card-top">
+        <div class="sample-label">Example Output</div>
+        <div class="sample-title">Mastering React Hooks</div>
+        <div class="sample-tags">
+          <span class="tag">javascript</span><span class="tag">react</span><span class="tag">frontend</span>
+        </div>
+      </div>
+      <div class="sample-summary">
+        React Hooks let you use state and lifecycle features in functional components. Introduced in React 16.8, they eliminate the need for class components and make logic reuse clean and composable.
+      </div>
+      <div class="sample-flashcard">
+        <div class="sample-fc-label">Flashcard 1 of 5</div>
+        <div class="sample-fc-q">When should you use useCallback?</div>
+        <div class="sample-fc-a">Use useCallback to memoize a function so it keeps the same reference between renders — preventing unnecessary re-renders of child components that receive it as a prop.</div>
+      </div>
+      <div class="sample-steps">
+        <div class="sample-step-label">Roadmap</div>
+        <div class="sample-step-row"><span class="sample-step-num">01</span><span class="sample-step-text">useState and basic state management</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">02</span><span class="sample-step-text">useEffect and the dependency array</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">03</span><span class="sample-step-text">useRef, useCallback, useMemo</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">04</span><span class="sample-step-text">Custom hooks — build your own</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">05</span><span class="sample-step-text">Context API + advanced patterns</span></div>
+      </div>
+    </div>
+
+    <!-- Sample 3: Climate Policy -->
+    <div class="sample-card">
+      <div class="sample-card-top">
+        <div class="sample-label">Example Output</div>
+        <div class="sample-title">Climate Change & Global Policy</div>
+        <div class="sample-tags">
+          <span class="tag">science</span><span class="tag">policy</span><span class="tag">environment</span>
+        </div>
+      </div>
+      <div class="sample-summary">
+        Climate change refers to long-term shifts in global temperatures and weather patterns. Since the Industrial Revolution, human activities — primarily burning fossil fuels — have been the main driver of accelerating climate change and rising CO₂ levels.
+      </div>
+      <div class="sample-flashcard">
+        <div class="sample-fc-label">Flashcard 1 of 5</div>
+        <div class="sample-fc-q">What is the Paris Agreement's main goal?</div>
+        <div class="sample-fc-a">To limit global warming to well below 2°C above pre-industrial levels, and pursue efforts to limit the increase to 1.5°C, by reducing greenhouse gas emissions worldwide.</div>
+      </div>
+      <div class="sample-steps">
+        <div class="sample-step-label">Roadmap</div>
+        <div class="sample-step-row"><span class="sample-step-num">01</span><span class="sample-step-text">The greenhouse effect explained</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">02</span><span class="sample-step-text">Key data — CO₂ levels and temperature trends</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">03</span><span class="sample-step-text">International agreements and frameworks</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">04</span><span class="sample-step-text">Renewable energy transition strategies</span></div>
+        <div class="sample-step-row"><span class="sample-step-num">05</span><span class="sample-step-text">Individual and policy-level action plans</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TEAM SECTION -->
+<div class="team-section" id="team-section">
+  <div class="section-header">
+    <h2>The Team</h2>
+    <span>builders behind tsunagi</span>
+  </div>
+  <div class="team-grid">
+
+    <div class="team-card" data-kanji="創">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#c0392b,#b8860b);">RH</div>
+      <div class="team-name">Ren Hayashi</div>
+      <div class="team-name-jp">林 蓮</div>
+      <div class="team-role">Founder & CEO</div>
+      <div class="team-bio">Former researcher at Tokyo University. Obsessed with the intersection of language, memory, and machine intelligence.</div>
+    </div>
+
+    <div class="team-card" data-kanji="技">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#1a6b8a,#c0392b);">AM</div>
+      <div class="team-name">Aoi Mizushima</div>
+      <div class="team-name-jp">水島 葵</div>
+      <div class="team-role">CTO & Lead Engineer</div>
+      <div class="team-bio">Full-stack engineer with a background in NLP. Built AI pipelines at scale across two previous startups.</div>
+    </div>
+
+    <div class="team-card" data-kanji="美">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#b8860b,#6b3fa0);">KS</div>
+      <div class="team-name">Kaito Sakamoto</div>
+      <div class="team-name-jp">坂本 海斗</div>
+      <div class="team-role">Head of Design</div>
+      <div class="team-bio">Trained in Kyoto. Brings Japanese design philosophy — ma (間), wabi-sabi — to every pixel of Tsunagi.</div>
+    </div>
+
+    <div class="team-card" data-kanji="学">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#27ae60,#b8860b);">YN</div>
+      <div class="team-name">Yuki Nakamura</div>
+      <div class="team-name-jp">中村 雪</div>
+      <div class="team-role">AI Research Lead</div>
+      <div class="team-bio">PhD in cognitive science. Designed Tsunagi's spaced repetition and knowledge extraction architecture.</div>
+    </div>
+
+    <div class="team-card" data-kanji="声">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#c0392b,#1a4a6b);">HT</div>
+      <div class="team-name">Hana Takeda</div>
+      <div class="team-name-jp">武田 花</div>
+      <div class="team-role">Community & Growth</div>
+      <div class="team-bio">Community builder and educator. Runs Tsunagi's learner network and manages partnerships with universities.</div>
+    </div>
+
+    <div class="team-card" data-kanji="道">
+      <div class="team-avatar" style="background:linear-gradient(135deg,#5d4e8a,#c0392b);">SI</div>
+      <div class="team-name">Sora Ishikawa</div>
+      <div class="team-name-jp">石川 空</div>
+      <div class="team-role">Product Manager</div>
+      <div class="team-bio">Ships fast. Previously PM at a leading EdTech platform in Tokyo. Believes great products feel inevitable.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- X SOCIAL + ORYNTH BADGE -->
+<div class="social-strip">
+  <a class="x-card" href="https://x.com/tsunagifun" target="_blank" rel="noopener">
+    <div class="x-icon">✕</div>
+    <div class="x-handle">@tsunagifun</div>
+    <div class="x-desc">Follow for product updates, learning tips,<br>and new feature announcements.</div>
+    <span class="x-follow-btn">Follow on X</span>
+  </a>
+</div>
+
+<!-- ORYNTH BADGE -->
+<div class="badge-section">
+  <div class="badge-section-label">Featured on</div>
+  <a href="https://orynth.dev/projects/tsunagi" target="_blank" rel="noopener">
+    <img src="https://orynth.dev/api/badge/tsunagi?theme=light&style=default" alt="Featured on Orynth" width="260" height="80" />
+  </a>
+</div>
+
+<!-- INFO GRID moved above footer -->
+<div class="info-grid" id="about-section" style="padding-top:40px;">
   <div class="info-card" data-kanji="学">
     <div class="info-card-icon">✦</div>
     <h3>About Tsunagi</h3>
@@ -1242,7 +1757,7 @@ footer p {
 <footer>
   <div class="footer-logo">TSUNAGI</div>
   <p>つなぎ — Connect. Learn. Remember.</p>
-  <p style="margin-top:6px;">Built with AI · Designed for Learners</p>
+  <p style="margin-top:6px;">Built with AI · Designed for Learners · <a href="https://x.com/tsunagifun" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">✕ @tsunagifun</a></p>
 </footer>
 
 <!-- LEARNING OVERLAY -->
