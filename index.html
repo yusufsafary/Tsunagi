@@ -1,0 +1,1643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSUNAGI — AI Learning from Any Link</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&family=Shippori+Mincho:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0f0d0b;
+  --paper: #f5f0e8;
+  --aged: #e8dfc8;
+  --red: #c0392b;
+  --red-deep: #922b21;
+  --gold: #b8860b;
+  --gold-light: #d4a017;
+  --mist: #8b8478;
+  --mist-light: #b5ada0;
+  --card-bg: #faf7f0;
+  --shadow: rgba(15,13,11,0.15);
+  --border: rgba(15,13,11,0.12);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Noto Serif JP', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Background texture */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(184,134,11,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(192,57,43,0.04) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* NAV */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  height: 64px;
+  background: rgba(245,240,232,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-logo .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--red);
+  display: inline-block;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--mist);
+  text-decoration: none;
+  transition: color 0.2s;
+  font-family: 'Space Mono', monospace;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+/* HERO */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 60px;
+  text-align: center;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.hero-kanji {
+  position: absolute;
+  font-family: 'Noto Serif JP', serif;
+  font-weight: 600;
+  color: rgba(15,13,11,0.04);
+  pointer-events: none;
+  line-height: 1;
+  user-select: none;
+}
+.hero-kanji.k1 { font-size: 280px; top: -40px; left: -20px; }
+.hero-kanji.k2 { font-size: 200px; bottom: 20px; right: -10px; }
+.hero-kanji.k3 { font-size: 120px; top: 30%; left: 60%; opacity: 0.5; }
+
+.hero-badge {
+  display: inline-block;
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  border: 1px solid var(--red);
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.hero h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(52px, 10vw, 96px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  color: var(--ink);
+  margin-bottom: 8px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero-subtitle-jp {
+  font-size: 14px;
+  color: var(--mist);
+  letter-spacing: 0.3em;
+  margin-bottom: 18px;
+  font-weight: 300;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero p {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--mist);
+  margin: 0 auto 48px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+/* MAIN INPUT CARD */
+.input-card {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 640px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px;
+  box-shadow: 0 8px 48px var(--shadow), inset 0 1px 0 rgba(255,255,255,0.8);
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+
+.input-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  border-radius: 4px 4px 0 0;
+}
+
+.input-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mist);
+  margin-bottom: 10px;
+  display: block;
+}
+
+.link-input-wrap {
+  position: relative;
+}
+
+textarea#linkInput {
+  width: 100%;
+  min-height: 90px;
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: 'Space Mono', monospace;
+  font-size: 13px;
+  color: var(--ink);
+  resize: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+  line-height: 1.6;
+}
+
+textarea#linkInput::placeholder { color: var(--mist-light); }
+textarea#linkInput:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(192,57,43,0.08);
+}
+
+.input-hint {
+  font-size: 11px;
+  color: var(--mist-light);
+  margin-top: 6px;
+  font-family: 'Space Mono', monospace;
+}
+
+.btn-generate {
+  width: 100%;
+  margin-top: 16px;
+  padding: 16px;
+  background: var(--red);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-generate:hover { background: var(--red-deep); }
+.btn-generate:active { transform: scale(0.99); }
+
+.btn-generate::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Loading */
+.loading-wrap {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 0 16px;
+}
+
+.loading-brush {
+  width: 60px;
+  height: 60px;
+  position: relative;
+}
+
+.loading-brush svg {
+  animation: brushSpin 1.5s linear infinite;
+}
+
+@keyframes brushSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--mist);
+  text-transform: uppercase;
+}
+
+/* RESULT SECTION */
+.result-section {
+  display: none;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 24px;
+  z-index: 1;
+}
+
+.result-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 48px 0 8px;
+  text-align: center;
+}
+
+.result-tags {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 36px;
+}
+
+.tag {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  padding: 4px 10px;
+  background: var(--aged);
+  color: var(--mist);
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  flex: 1;
+  padding: 12px 8px;
+  background: none;
+  border: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--mist);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.tab-btn.active {
+  color: var(--red);
+  border-bottom-color: var(--red);
+}
+
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+/* SUMMARY CARD */
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 28px 32px;
+  line-height: 1.9;
+  color: #2a2520;
+  font-size: 15px;
+  box-shadow: 0 2px 12px var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::after {
+  content: '要';
+  position: absolute;
+  bottom: -20px;
+  right: -10px;
+  font-size: 120px;
+  color: rgba(15,13,11,0.03);
+  font-family: 'Noto Serif JP', serif;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* FLASHCARDS */
+.flashcard-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.flashcard {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+
+.flashcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--shadow);
+}
+
+.flashcard-q {
+  padding: 16px 20px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+
+.flashcard-q-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--red);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.flashcard-q p {
+  font-size: 14px;
+  color: var(--ink);
+  line-height: 1.6;
+  font-weight: 600;
+}
+
+.flashcard-a {
+  padding: 14px 20px;
+  background: var(--aged);
+  display: none;
+}
+
+.flashcard-a-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.flashcard-a p {
+  font-size: 13px;
+  color: #3a3028;
+  line-height: 1.65;
+}
+
+.flashcard.open .flashcard-a { display: block; }
+
+/* ROADMAP */
+.roadmap-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.roadmap-step {
+  display: flex;
+  gap: 20px;
+  padding: 20px 0;
+  position: relative;
+}
+
+.roadmap-step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 19px;
+  top: 52px;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--red), var(--border));
+}
+
+.step-num {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--red);
+  z-index: 1;
+}
+
+.step-content h4 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 4px;
+  padding-top: 8px;
+}
+
+.step-content p {
+  font-size: 13px;
+  color: var(--mist);
+  line-height: 1.65;
+}
+
+/* ACTION BUTTONS */
+.action-row {
+  display: flex;
+  gap: 10px;
+  margin: 32px 0 16px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 3px;
+  border: none;
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+  flex: 1;
+  min-width: 120px;
+}
+
+.btn-primary {
+  background: var(--red);
+  color: white;
+}
+.btn-primary:hover { background: var(--red-deep); }
+
+.btn-secondary {
+  background: var(--card-bg);
+  color: var(--ink);
+  border: 1px solid var(--border);
+}
+.btn-secondary:hover { background: var(--aged); }
+
+.btn-ghost {
+  background: none;
+  color: var(--mist);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { color: var(--red); border-color: var(--red); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 24px;
+  border-radius: 3px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  z-index: 999;
+  transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1);
+  white-space: nowrap;
+}
+
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* LEARNING OVERLAY */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--paper);
+  z-index: 200;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.overlay.open { display: flex; }
+
+.overlay-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--mist);
+  font-family: 'Space Mono', monospace;
+  transition: color 0.2s;
+}
+.overlay-close:hover { color: var(--red); }
+
+.overlay-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.overlay-header h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+
+.overlay-header p {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--mist);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* LEARNING MODE */
+.learn-card {
+  max-width: 560px;
+  width: 100%;
+  perspective: 1000px;
+}
+
+.learn-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 280px;
+  transition: transform 0.5s;
+  transform-style: preserve-3d;
+}
+
+.learn-card-inner.flipped { transform: rotateY(180deg); }
+
+.learn-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+  text-align: center;
+  min-height: 280px;
+}
+
+.learn-front {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+.learn-back {
+  background: var(--ink);
+  color: var(--paper);
+  transform: rotateY(180deg);
+}
+
+.learn-face-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 20px;
+}
+
+.learn-back .learn-face-label { color: var(--gold-light); }
+
+.learn-face p {
+  font-size: 18px;
+  line-height: 1.6;
+  font-family: 'Shippori Mincho', serif;
+  font-weight: 600;
+}
+
+.learn-progress {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--mist);
+  margin-bottom: 16px;
+  letter-spacing: 0.1em;
+}
+
+.learn-controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+  width: 100%;
+  max-width: 560px;
+}
+
+/* QUIZ MODE */
+.quiz-card {
+  max-width: 560px;
+  width: 100%;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 36px;
+  box-shadow: 0 8px 32px var(--shadow);
+}
+
+.quiz-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--mist);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.quiz-question {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-option {
+  padding: 14px 18px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: white;
+  font-family: 'Noto Serif JP', serif;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-align: left;
+  color: var(--ink);
+}
+
+.quiz-option:hover { border-color: var(--red); background: rgba(192,57,43,0.04); }
+.quiz-option.correct { background: #d4edda; border-color: #27ae60; color: #1a5c35; }
+.quiz-option.wrong { background: #fde8e8; border-color: var(--red); color: var(--red-deep); }
+
+.quiz-score {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--red);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.quiz-score-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  color: var(--mist);
+  text-align: center;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* FEED */
+.feed-section {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  z-index: 1;
+  position: relative;
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.section-header h2 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.section-header span {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--mist);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.feed-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.feed-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 1px 4px var(--shadow);
+}
+
+.feed-card:hover {
+  box-shadow: 0 4px 16px var(--shadow);
+  transform: translateX(4px);
+  border-left: 3px solid var(--red);
+}
+
+.feed-card-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.feed-card-meta {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--mist-light);
+  letter-spacing: 0.1em;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.feed-card-tags {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.feed-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--mist-light);
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  border: 1px dashed var(--border);
+  border-radius: 4px;
+}
+
+.feed-empty .empty-kanji {
+  font-size: 48px;
+  color: var(--border);
+  display: block;
+  margin-bottom: 12px;
+  font-family: 'Noto Serif JP', serif;
+}
+
+/* INFO SECTIONS */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  z-index: 1;
+  position: relative;
+}
+
+.info-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+
+.info-card::before {
+  content: attr(data-kanji);
+  position: absolute;
+  bottom: -16px;
+  right: -8px;
+  font-size: 90px;
+  font-family: 'Noto Serif JP', serif;
+  color: rgba(15,13,11,0.04);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.info-card-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--aged);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.info-card h3 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.info-card p {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--mist);
+}
+
+/* STATS ROW */
+.stats-row {
+  display: flex;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  max-width: 640px;
+  margin: 0 auto 0;
+  z-index: 1;
+  position: relative;
+}
+
+.stat {
+  flex: 1;
+  padding: 20px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--red);
+  display: block;
+}
+
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--mist);
+  display: block;
+  margin-top: 2px;
+}
+
+/* DIVIDER */
+.divider {
+  width: 100%;
+  max-width: 200px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 0 auto;
+}
+
+/* FOOTER */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 24px;
+  text-align: center;
+  z-index: 1;
+  position: relative;
+  margin-top: 40px;
+}
+
+.footer-logo {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+footer p {
+  font-family: 'Space Mono', monospace;
+  font-size: 10px;
+  color: var(--mist-light);
+  letter-spacing: 0.12em;
+}
+
+/* How-to steps */
+.how-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.how-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.how-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--red);
+  background: rgba(192,57,43,0.08);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.how-step p {
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--mist);
+  padding-top: 4px;
+}
+
+/* Progress bar */
+.progress-bar {
+  width: 100%;
+  height: 3px;
+  background: var(--aged);
+  border-radius: 2px;
+  margin-top: 16px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--red), var(--gold));
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.pulse { animation: pulse 1.5s ease infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--mist-light); border-radius: 3px; }
+
+/* Mobile */
+@media (max-width: 600px) {
+  nav { padding: 0 16px; }
+  .nav-links { display: none; }
+  .hero h1 { font-size: 48px; }
+  .input-card { padding: 20px; }
+  .stats-row { flex-wrap: wrap; }
+  .stat { min-width: 50%; }
+  .action-row { flex-direction: column; }
+  .btn { min-width: unset; }
+  .overlay-close { top: 16px; right: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <span class="dot"></span>TSUNAGI
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#feed-section">My Feed</a></li>
+    <li><a href="#about-section">About</a></li>
+    <li><a href="#whitepaper-section">Whitepaper</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-kanji k1">学</span>
+  <span class="hero-kanji k2">知</span>
+  <span class="hero-kanji k3">繋</span>
+
+  <div class="hero-badge">AI-Powered Learning</div>
+  <h1>TSUNAGI</h1>
+  <div class="hero-subtitle-jp">つなぎ — The Art of Connection</div>
+  <p>Transform any link into a full learning experience. Summaries, flashcards, roadmaps, and quizzes — generated in seconds by AI.</p>
+
+  <!-- INPUT CARD -->
+  <div class="input-card">
+    <label class="input-label" for="linkInput">Paste 1–5 links or topics</label>
+    <div class="link-input-wrap">
+      <textarea id="linkInput" placeholder="https://example.com/article, https://another.com&#10;Or type topics like: machine learning, React hooks"></textarea>
+    </div>
+    <div class="input-hint">Separate multiple links with commas or new lines</div>
+    <button class="btn-generate" onclick="generate()">
+      ✦ Generate Learning Session
+    </button>
+
+    <div class="loading-wrap" id="loading">
+      <div class="loading-brush">
+        <svg width="60" height="60" viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--border)" stroke-width="2"/>
+          <circle cx="30" cy="30" r="24" fill="none" stroke="var(--red)" stroke-width="2"
+            stroke-dasharray="40 110" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="loading-text pulse">Analyzing with AI...</div>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div style="width:100%;max-width:640px;padding:0 0;margin-top:24px;z-index:1;">
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num" id="statSessions">0</span>
+        <span class="stat-label">Sessions</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statCards">0</span>
+        <span class="stat-label">Flashcards</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statLinks">0</span>
+        <span class="stat-label">Links Learned</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="result-section" id="resultSection">
+  <div class="result-title" id="resultTitle">Learning Session</div>
+  <div class="result-tags" id="resultTags"></div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('summary',this)">Summary</button>
+    <button class="tab-btn" onclick="switchTab('flashcards',this)">Flashcards</button>
+    <button class="tab-btn" onclick="switchTab('roadmap',this)">Roadmap</button>
+  </div>
+
+  <div class="tab-pane active" id="tab-summary">
+    <div class="summary-card" id="summaryContent"></div>
+  </div>
+
+  <div class="tab-pane" id="tab-flashcards">
+    <div class="flashcard-grid" id="flashcardsContent"></div>
+  </div>
+
+  <div class="tab-pane" id="tab-roadmap">
+    <div class="roadmap-steps" id="roadmapContent"></div>
+  </div>
+
+  <div class="action-row">
+    <button class="btn btn-primary" onclick="startLearning()">▶ Learning Mode</button>
+    <button class="btn btn-primary" onclick="startQuiz()">◆ Quiz Mode</button>
+    <button class="btn btn-secondary" onclick="saveResult()">↑ Save to Feed</button>
+    <button class="btn btn-ghost" onclick="resetApp()">↺ New Session</button>
+  </div>
+</div>
+
+<!-- FEED -->
+<div class="feed-section" id="feed-section">
+  <div class="section-header">
+    <h2>My Learning Feed</h2>
+    <span>saved sessions</span>
+  </div>
+  <div class="feed-grid" id="feedGrid">
+    <div class="feed-empty">
+      <span class="empty-kanji">学</span>
+      Your saved sessions will appear here<br>
+      <span style="opacity:0.6;">Generate a session and hit Save to begin</span>
+    </div>
+  </div>
+</div>
+
+<!-- INFO GRID -->
+<div class="info-grid" id="about-section">
+  <div class="info-card" data-kanji="学">
+    <div class="info-card-icon">✦</div>
+    <h3>About Tsunagi</h3>
+    <p>Tsunagi (つなぎ) means "connection" in Japanese. We connect scattered knowledge from the web into structured learning paths — giving you the understanding, not just the information.</p>
+  </div>
+
+  <div class="info-card" data-kanji="知" id="how">
+    <div class="info-card-icon">◉</div>
+    <h3>How to Use</h3>
+    <div class="how-steps">
+      <div class="how-step"><div class="how-num">1</div><p>Paste 1–5 links or topic keywords into the input</p></div>
+      <div class="how-step"><div class="how-num">2</div><p>Click Generate — AI creates a summary, flashcards, and roadmap</p></div>
+      <div class="how-step"><div class="how-num">3</div><p>Study with interactive Learning Mode or test yourself in Quiz Mode</p></div>
+      <div class="how-step"><div class="how-num">4</div><p>Save sessions to your personal Feed for later review</p></div>
+    </div>
+  </div>
+
+  <div class="info-card" data-kanji="繋" id="whitepaper-section">
+    <div class="info-card-icon">◈</div>
+    <h3>Vision & Whitepaper</h3>
+    <p>Tsunagi builds a learning layer on top of the internet. We believe every piece of content should be learnable — not just readable. Our AI analyzes structure, extracts key knowledge, and creates personalized study paths adapted to spaced repetition principles.</p>
+    <p style="margin-top:12px;">The more you learn, the smarter your feed becomes.</p>
+  </div>
+
+  <div class="info-card" data-kanji="道">
+    <div class="info-card-icon">◎</div>
+    <h3>Why It Works</h3>
+    <p>The Ebbinghaus forgetting curve shows we forget 70% of new information within 24 hours. Tsunagi combats this with structured recall — converting passive reading into active learning with flashcards and quiz challenges built directly from your sources.</p>
+  </div>
+</div>
+
+<div class="divider"></div>
+<footer>
+  <div class="footer-logo">TSUNAGI</div>
+  <p>つなぎ — Connect. Learn. Remember.</p>
+  <p style="margin-top:6px;">Built with AI · Designed for Learners</p>
+</footer>
+
+<!-- LEARNING OVERLAY -->
+<div class="overlay" id="learningOverlay">
+  <button class="overlay-close" onclick="closeLearning()">✕</button>
+  <div class="overlay-header">
+    <h2>Learning Mode</h2>
+    <p>Tap card to reveal answer</p>
+  </div>
+  <div class="learn-progress" id="learnProgress">Card 1 of 5</div>
+  <div class="learn-card" onclick="flipCard()">
+    <div class="learn-card-inner" id="learnCardInner">
+      <div class="learn-face learn-front">
+        <div class="learn-face-label">Question</div>
+        <p id="learnQ"></p>
+      </div>
+      <div class="learn-face learn-back">
+        <div class="learn-face-label">Answer</div>
+        <p id="learnA"></p>
+      </div>
+    </div>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="learnProgressBar" style="width:0%"></div>
+  </div>
+  <div class="learn-controls">
+    <button class="btn btn-ghost" onclick="prevLearnCard()">← Prev</button>
+    <button class="btn btn-primary" onclick="nextLearnCard()">Next →</button>
+  </div>
+</div>
+
+<!-- QUIZ OVERLAY -->
+<div class="overlay" id="quizOverlay">
+  <button class="overlay-close" onclick="closeQuiz()">✕</button>
+  <div class="overlay-header">
+    <h2>Quiz Mode</h2>
+    <p id="quizProgressLabel">Question 1 of 3</p>
+  </div>
+
+  <div class="quiz-card" id="quizCard">
+    <div class="quiz-num" id="quizNum">Question 1</div>
+    <div class="quiz-question" id="quizQ"></div>
+    <div class="quiz-options" id="quizOptions"></div>
+  </div>
+
+  <div id="quizResult" style="display:none;text-align:center;padding-top:20px;">
+    <div class="quiz-score" id="quizScoreDisplay"></div>
+    <div class="quiz-score-label">Your Score</div>
+    <button class="btn btn-primary" style="margin-top:28px;width:240px;" onclick="retryQuiz()">Try Again</button>
+    <button class="btn btn-ghost" style="margin-top:10px;width:240px;" onclick="closeQuiz()">Exit Quiz</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let state = {
+  flashcards: [],
+  quiz: [],
+  summary: '',
+  roadmap: [],
+  title: '',
+  tags: [],
+  learnIndex: 0,
+  quizIndex: 0,
+  quizScore: 0,
+};
+
+// ─── GENERATE ────────────────────────────────────────────────────────────────
+async function generate() {
+  const raw = document.getElementById('linkInput').value.trim();
+  if (!raw) return toast('Please paste at least one link or topic');
+
+  const links = raw.split(/[\n,]+/).map(l => l.trim()).filter(Boolean).slice(0, 5);
+
+  setLoading(true);
+  hideResults();
+
+  try {
+    const res = await fetch('/api/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ links }),
+    });
+
+    if (!res.ok) {
+      const err = await res.json();
+      throw new Error(err.error || 'Server error');
+    }
+
+    const data = await res.json();
+    renderResults(data);
+    updateStats();
+  } catch (err) {
+    toast('Error: ' + err.message);
+  } finally {
+    setLoading(false);
+  }
+}
+
+function setLoading(on) {
+  document.getElementById('loading').style.display = on ? 'flex' : 'none';
+  document.querySelector('.btn-generate').disabled = on;
+  document.querySelector('.btn-generate').textContent = on ? '✦ Generating...' : '✦ Generate Learning Session';
+}
+
+// ─── RENDER ──────────────────────────────────────────────────────────────────
+function renderResults(data) {
+  state.flashcards = data.flashcards || [];
+  state.quiz = data.quiz || [];
+  state.summary = data.summary || '';
+  state.roadmap = data.roadmap || [];
+  state.title = data.title || 'Learning Session';
+  state.tags = data.tags || [];
+
+  document.getElementById('resultTitle').textContent = state.title;
+
+  // Tags
+  const tagContainer = document.getElementById('resultTags');
+  tagContainer.innerHTML = state.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+  // Summary
+  document.getElementById('summaryContent').innerHTML =
+    state.summary.split('\n\n').map(p => `<p style="margin-bottom:14px">${p}</p>`).join('');
+
+  // Flashcards
+  const fcContainer = document.getElementById('flashcardsContent');
+  fcContainer.innerHTML = state.flashcards.map((fc, i) => `
+    <div class="flashcard" id="fc${i}" onclick="toggleFlashcard(${i})">
+      <div class="flashcard-q">
+        <div class="flashcard-q-label">Question ${i + 1}</div>
+        <p>${fc.q}</p>
+      </div>
+      <div class="flashcard-a">
+        <div class="flashcard-a-label">Answer</div>
+        <p>${fc.a}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Roadmap
+  const rmContainer = document.getElementById('roadmapContent');
+  rmContainer.innerHTML = state.roadmap.map(r => `
+    <div class="roadmap-step">
+      <div class="step-num">${r.step}</div>
+      <div class="step-content">
+        <h4>${r.title}</h4>
+        <p>${r.desc}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Show result section
+  document.getElementById('resultSection').style.display = 'block';
+  document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  // Switch to summary tab
+  switchTab('summary', document.querySelector('.tab-btn'));
+}
+
+function hideResults() {
+  document.getElementById('resultSection').style.display = 'none';
+}
+
+function toggleFlashcard(i) {
+  const el = document.getElementById('fc' + i);
+  el.classList.toggle('open');
+}
+
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ─── LEARNING MODE ───────────────────────────────────────────────────────────
+function startLearning() {
+  if (!state.flashcards.length) return toast('No flashcards available');
+  state.learnIndex = 0;
+  document.getElementById('learnCardInner').classList.remove('flipped');
+  document.getElementById('learningOverlay').classList.add('open');
+  renderLearnCard();
+}
+
+function renderLearnCard() {
+  const fc = state.flashcards[state.learnIndex];
+  const total = state.flashcards.length;
+  if (!fc) return;
+  document.getElementById('learnQ').textContent = fc.q;
+  document.getElementById('learnA').textContent = fc.a;
+  document.getElementById('learnProgress').textContent = `Card ${state.learnIndex + 1} of ${total}`;
+  const pct = ((state.learnIndex + 1) / total) * 100;
+  document.getElementById('learnProgressBar').style.width = pct + '%';
+  document.getElementById('learnCardInner').classList.remove('flipped');
+}
+
+function flipCard() {
+  document.getElementById('learnCardInner').classList.toggle('flipped');
+}
+
+function nextLearnCard() {
+  if (state.learnIndex < state.flashcards.length - 1) {
+    state.learnIndex++;
+    renderLearnCard();
+  } else {
+    toast('You\'ve reviewed all flashcards! 🎉');
+  }
+}
+
+function prevLearnCard() {
+  if (state.learnIndex > 0) {
+    state.learnIndex--;
+    renderLearnCard();
+  }
+}
+
+function closeLearning() {
+  document.getElementById('learningOverlay').classList.remove('open');
+}
+
+// ─── QUIZ MODE ───────────────────────────────────────────────────────────────
+function startQuiz() {
+  if (!state.quiz.length) return toast('No quiz questions available');
+  state.quizIndex = 0;
+  state.quizScore = 0;
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizCard').style.display = 'block';
+  document.getElementById('quizOverlay').classList.add('open');
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const q = state.quiz[state.quizIndex];
+  const total = state.quiz.length;
+  if (!q) return;
+  document.getElementById('quizNum').textContent = `Question ${state.quizIndex + 1}`;
+  document.getElementById('quizProgressLabel').textContent = `Question ${state.quizIndex + 1} of ${total}`;
+  document.getElementById('quizQ').textContent = q.q;
+
+  const optContainer = document.getElementById('quizOptions');
+  optContainer.innerHTML = q.options.map((opt, i) => {
+    const letter = ['A', 'B', 'C', 'D'][i];
+    return `<button class="quiz-option" onclick="answerQuiz('${letter}', this)">${opt}</button>`;
+  }).join('');
+}
+
+function answerQuiz(letter, btn) {
+  const q = state.quiz[state.quizIndex];
+  const allBtns = document.querySelectorAll('.quiz-option');
+  allBtns.forEach(b => b.disabled = true);
+
+  const isCorrect = letter === q.answer;
+  if (isCorrect) {
+    btn.classList.add('correct');
+    state.quizScore++;
+  } else {
+    btn.classList.add('wrong');
+    // highlight correct
+    const correctIdx = ['A','B','C','D'].indexOf(q.answer);
+    if (allBtns[correctIdx]) allBtns[correctIdx].classList.add('correct');
+  }
+
+  setTimeout(() => {
+    state.quizIndex++;
+    if (state.quizIndex < state.quiz.length) {
+      renderQuizQuestion();
+    } else {
+      showQuizResult();
+    }
+  }, 1200);
+}
+
+function showQuizResult() {
+  document.getElementById('quizCard').style.display = 'none';
+  document.getElementById('quizResult').style.display = 'block';
+  const pct = Math.round((state.quizScore / state.quiz.length) * 100);
+  document.getElementById('quizScoreDisplay').textContent = pct + '%';
+  document.getElementById('quizProgressLabel').textContent = `${state.quizScore} / ${state.quiz.length} correct`;
+}
+
+function retryQuiz() {
+  startQuiz();
+}
+
+function closeQuiz() {
+  document.getElementById('quizOverlay').classList.remove('open');
+}
+
+// ─── SAVE / FEED ─────────────────────────────────────────────────────────────
+function saveResult() {
+  if (!state.title) return toast('Generate a session first');
+  const saved = getSaved();
+  const entry = {
+    id: Date.now(),
+    title: state.title,
+    summary: state.summary,
+    flashcards: state.flashcards,
+    quiz: state.quiz,
+    roadmap: state.roadmap,
+    tags: state.tags,
+    ts: Date.now(),
+  };
+  saved.unshift(entry);
+  localStorage.setItem('tsunagi_v2', JSON.stringify(saved.slice(0, 50)));
+  loadFeed();
+  updateStats();
+  toast('Saved to your feed ✓');
+}
+
+function getSaved() {
+  try { return JSON.parse(localStorage.getItem('tsunagi_v2') || '[]'); }
+  catch { return []; }
+}
+
+function loadFeed() {
+  const saved = getSaved();
+  const grid = document.getElementById('feedGrid');
+
+  if (!saved.length) {
+    grid.innerHTML = `<div class="feed-empty">
+      <span class="empty-kanji">学</span>
+      Your saved sessions will appear here<br>
+      <span style="opacity:0.6;">Generate a session and hit Save to begin</span>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = saved.map(s => {
+    const date = new Date(s.ts).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    const tags = (s.tags || []).map(t => `<span class="tag">${t}</span>`).join('');
+    return `
+      <div class="feed-card" onclick="loadSession(${s.id})">
+        <div class="feed-card-title">${s.title}</div>
+        <div class="feed-card-meta">
+          <span>${date}</span>
+          <span>·</span>
+          <span>${(s.flashcards||[]).length} cards</span>
+        </div>
+        ${tags ? `<div class="feed-card-tags">${tags}</div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function loadSession(id) {
+  const saved = getSaved();
+  const session = saved.find(s => s.id === id);
+  if (!session) return;
+  renderResults(session);
+  document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+}
+
+function updateStats() {
+  const saved = getSaved();
+  document.getElementById('statSessions').textContent = saved.length;
+  const totalCards = saved.reduce((a, s) => a + (s.flashcards||[]).length, 0);
+  document.getElementById('statCards').textContent = totalCards;
+  const totalLinks = saved.length * 2; // estimated
+  document.getElementById('statLinks').textContent = totalLinks;
+}
+
+function resetApp() {
+  document.getElementById('linkInput').value = '';
+  hideResults();
+  document.querySelector('.hero').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function toast(msg, duration = 3000) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove('show'), duration);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+loadFeed();
+updateStats();
+
+// Keyboard shortcuts
+document.addEventListener('keydown', e => {
+  if (document.getElementById('learningOverlay').classList.contains('open')) {
+    if (e.key === 'ArrowRight') nextLearnCard();
+    if (e.key === 'ArrowLeft') prevLearnCard();
+    if (e.key === ' ') { e.preventDefault(); flipCard(); }
+    if (e.key === 'Escape') closeLearning();
+  }
+  if (document.getElementById('quizOverlay').classList.contains('open')) {
+    if (e.key === 'Escape') closeQuiz();
+  }
+});
+</script>
+</body>
+</html>
