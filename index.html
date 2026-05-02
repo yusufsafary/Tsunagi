@@ -980,6 +980,52 @@ textarea#linkInput:focus {
   margin: 0 auto;
 }
 
+/* KICKSTART SECTION */
+.kickstart-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 36px 24px 40px;
+  z-index: 1;
+  position: relative;
+  text-align: center;
+}
+
+.kickstart-ticker {
+  font-family: 'Space Mono', monospace;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--ink);
+}
+
+.kickstart-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--mist-light);
+  margin: 0;
+}
+
+.kickstart-link {
+  display: inline-block;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.kickstart-link:hover {
+  opacity: 0.85;
+  transform: scale(1.03);
+}
+
+.kickstart-logo {
+  display: block;
+  height: 52px;
+  width: auto;
+  border-radius: 6px;
+}
+
 /* FOOTER */
 footer {
   border-top: 1px solid var(--border);
@@ -1724,10 +1770,21 @@ footer p {
 </div>
 
 <div class="divider"></div>
+
+<!-- KICKSTART SECTION -->
+<div class="kickstart-section">
+  <div class="kickstart-ticker">$TSUNAGI</div>
+  <p class="kickstart-label">Launching on</p>
+  <a href="https://kickstart.easya.io/" target="_blank" rel="noopener" class="kickstart-link">
+    <img src="kickstart-logo.jpg" alt="EasyA Kickstart" class="kickstart-logo" />
+  </a>
+</div>
+
+<div class="divider"></div>
 <footer>
   <div class="footer-logo">TSUNAGI</div>
   <p>つなぎ — Connect. Learn. Remember.</p>
-  <p style="margin-top:6px;">Built with AI · Designed for Learners · <a href="https://x.com/tsunagifun" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">✕ @tsunagifun</a></p>
+  <p style="margin-top:6px;">Built with AI · Designed for Learners · <a href="https://x.com/Federico16z" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">✕ @Federico16z</a></p>
 </footer>
 
 <!-- LEARNING OVERLAY -->
