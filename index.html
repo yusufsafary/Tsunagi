@@ -2451,16 +2451,13 @@ document.addEventListener("DOMContentLoaded", updateOnlineStatus);
       <div class="tg-icon">
         <svg width="22" height="22" viewBox="0 0 1200 1227" fill="var(--ink)" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>
       </div>
-      <div class="tg-title">Tweet to Unlock APK</div>
-      <div class="tg-desc">
-        Post a tweet that includes the ticker <code>$TSUNAGI</code> to get access to the Android APK download.<br><br>
-        After tweeting, come back here and paste your tweet URL to verify.
-      </div>
+      <div class="tg-title">Support $TSUNAGI</div>
+      <div class="tg-desc">Tweet about <code>$TSUNAGI</code> to show your support while we're building. Every signal helps us grow the community and ship faster.<br><br>After tweeting, paste your tweet URL below to verify.</div>
       <a class="tg-tweet-btn" id="tgTweetBtn" href="#" target="_blank" rel="noopener" onclick="composeTweet()">
         <svg width="15" height="15" viewBox="0 0 1200 1227" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>
         Post tweet with $TSUNAGI
       </a>
-      <button class="tg-skip-btn" onclick="goToStep(2)">I already tweeted → paste my URL</button>
+      <button class="tg-skip-btn" onclick="goToStep(2)">I already tweeted → verify here</button>
     </div>
 
     <!-- STEP 2: Verify tweet -->
@@ -2468,11 +2465,11 @@ document.addEventListener("DOMContentLoaded", updateOnlineStatus);
       <div class="tg-icon">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
       </div>
-      <div class="tg-title">Paste Your Tweet URL</div>
-      <div class="tg-desc">Copy the link to your tweet from X and paste it below. We'll verify it contains <code>$TSUNAGI</code>.</div>
+      <div class="tg-title">Verify Your Support</div>
+      <div class="tg-desc">Paste the link to your tweet below. We'll confirm it includes <code>$TSUNAGI</code> and unlock the APK for you as a thank you.</div>
       <div class="tg-error" id="tgError"></div>
       <input type="url" class="tg-input" id="tgTweetUrl" placeholder="https://x.com/yourhandle/status/..." />
-      <button class="tg-verify-btn" id="tgVerifyBtn" onclick="verifyTweet()">✦ Verify &amp; Unlock Download</button>
+      <button class="tg-verify-btn" id="tgVerifyBtn" onclick="verifyTweet()">✦ Verify Support &amp; Unlock</button>
     </div>
 
     <!-- STEP 3: Success -->
@@ -2480,13 +2477,13 @@ document.addEventListener("DOMContentLoaded", updateOnlineStatus);
       <div class="tg-icon" style="background:rgba(26,122,74,0.12)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1a7a4a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <div class="tg-title">Download Unlocked!</div>
-      <div class="tg-desc">Thanks for supporting TSUNAGI. Your tweet was verified. Tap below to download the APK.</div>
+      <div class="tg-title">Supporter Verified!</div>
+      <div class="tg-desc">Thank you for backing $TSUNAGI while we build. Your support means everything. Here's the APK — you're part of the founding community.</div>
       <a class="tg-download-link" id="tgDownloadUrl" href="#" download>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M7 10l5 5 5-5"/><rect x="3" y="17" width="18" height="4" rx="1"/></svg>
-        Download TSUNAGI APK
+        ↓ Download TSUNAGI APK
       </a>
-      <div class="tg-success-note">⚠ Install from unknown sources must be enabled on your device.</div>
+      <div class="tg-success-note">⭐ You're an early supporter of $TSUNAGI. Follow @YunaHoshino_ for updates.</div>
     </div>
   </div>
 </div>
