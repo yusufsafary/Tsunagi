@@ -2383,27 +2383,25 @@ async function verifyTweet() {
   btn.textContent = "Verifying...";
 
   try {
-    var oembedUrl = "https://publish.twitter.com/oembed?url=" + encodeURIComponent(input) + "&omit_script=1";
-    var res = await fetch(oembedUrl);
-    if (!res.ok) throw new Error("tweet_not_found");
+    var apiUrl = "/api/verify-tweet?url=" + encodeURIComponent(input);
+    var res = await fetch(apiUrl);
     var data = await res.json();
-    var tweetText = (data.html || "").replace(/<[^>]+>/g, " ").toLowerCase();
 
-    if (!tweetText.includes("$tsunagi")) {
-      errEl.textContent = "Your tweet doesn't contain $TSUNAGI. Make sure you included the exact ticker and try again.";
+    if (!data.valid) {
+      errEl.textContent = data.error || "Your tweet doesn't contain $TSUNAGI. Make sure you included the exact ticker.";
       errEl.classList.add("visible");
       btn.disabled = false;
-      btn.textContent = "\u2746 Verify & Unlock Download";
+      btn.textContent = "❆ Verify Support & Unlock";
       return;
     }
 
     document.getElementById("tgDownloadUrl").href = APK_URL;
     goToStep(3);
   } catch (e) {
-    errEl.textContent = "Couldn't verify that tweet. Make sure your tweet is public and the URL is correct.";
+    errEl.textContent = "Couldn't reach the server. Check your connection and try again.";
     errEl.classList.add("visible");
     btn.disabled = false;
-    btn.textContent = "\u2746 Verify & Unlock Download";
+    btn.textContent = "❆ Verify Support & Unlock";
   }
 }
 
