@@ -100,6 +100,34 @@ nav {
 
 .nav-links a:hover { color: var(--red); }
 
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-x {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Space Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  text-decoration: none;
+  border: 1.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 5px 14px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-x:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
 /* HERO */
 .hero {
   position: relative;
@@ -1470,14 +1498,19 @@ footer p {
   <a href="#" class="nav-logo">
     <span class="dot"></span>TSUNAGI
   </a>
+  <div class="nav-right">
   <ul class="nav-links">
     <li><a href="#how">How It Works</a></li>
     <li><a href="#samples-section">Examples</a></li>
     <li><a href="#feed-section">My Feed</a></li>
     <li><a href="#team-section">Team</a></li>
     <li><a href="#about-section">About</a></li>
-    <li><a href="https://x.com/YunaHoshino_" target="_blank" rel="noopener" style="color:var(--red);">✕ @YunaHoshino_</a></li>
   </ul>
+  <a href="https://x.com/YunaHoshino_" target="_blank" rel="noopener" class="nav-x">
+    <svg width="13" height="13" viewBox="0 0 1200 1227" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z"/></svg>
+    @YunaHoshino_
+  </a>
+</div>
 </nav>
 
 <!-- LAUNCH ANNOUNCEMENT -->
