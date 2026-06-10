@@ -1,0 +1,27 @@
+{
+  "name": "TSUNAGI — AI Learning from Any Link",
+  "short_name": "TSUNAGI",
+  "description": "Transform any link into a full learning experience. Summaries, flashcards, roadmaps, and quizzes — generated in seconds by AI.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f0e8",
+  "theme_color": "#c0392b",
+  "orientation": "portrait-primary",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' fill='%23f5f0e8'/%3E%3Ccircle cx='32' cy='96' r='12' fill='%23c0392b'/%3E%3Ctext x='96' y='125' font-family='serif' font-size='90' font-weight='700' fill='%230f0d0b' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23f5f0e8'/%3E%3Ccircle cx='80' cy='256' r='32' fill='%23c0392b'/%3E%3Ctext x='256' y='340' font-family='serif' font-size='260' font-weight='700' fill='%230f0d0b' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "lang": "en"
+}
