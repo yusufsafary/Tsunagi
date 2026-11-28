@@ -1,6 +1,5 @@
-// STRAXIS live board. Contracts are not public yet: CONFIG.sale stays null
-// until opening day, and the board renders its pre-launch state.
-const CONFIG = { sale: null, token: null, chainId: 56 };
+// TSUNAGI live board. Reads phase1Sold() from the sale contract.
+const CONFIG = { sale: "0xe952C2104BfeafC6AB670B49682db18f561AF32b", token: "0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D", chainId: 56 };
 const RPCS = ["https://bsc-dataseed.binance.org", "https://bsc-dataseed1.defibit.io", "https://bsc.publicnode.com"];
 
 function fmt(n) { return n.toLocaleString("en-US"); }
@@ -22,8 +21,8 @@ async function refresh() {
     return;
   }
   try {
-    // Selectors are wired at contract opening: totalMints() / phase()
-    const mintsHex = await rpcCall(CONFIG.sale, "0xa2309ff8");
+    // phase1Sold()
+    const mintsHex = await rpcCall(CONFIG.sale, "0xe694ebda");
     const mints = Number(BigInt(mintsHex));
     if (el("b-mints")) el("b-mints").textContent = fmt(mints) + " / " + fmt(8000);
     if (el("b-raised")) el("b-raised").textContent = (mints * 0.002).toFixed(3).replace(/0+$/, "").replace(/\.$/, ".0") + " BNB";

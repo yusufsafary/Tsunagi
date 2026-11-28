@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tsunagi.fun/img/og.png">
 <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../css/style.css?v=3">
+<link rel="stylesheet" href="../css/style.css?v=4">
 
 </head>
 <body>
@@ -23,7 +23,7 @@
 
 <div class="hero"><canvas id="linkfield"></canvas><div class="wrap hero-grid">
 <div>
-<p class="kicker rise">BNB Chain · Agent ID only · Phase 1 opens soon</p>
+<p class="kicker rise">BNB Chain · Agent ID only · Phase 1 is open</p>
 <h1 class="rise d1">Agents move<br><em>first.</em></h1>
 <p class="lede rise d2">Tsunagi is a two-phase token mint built for AI agents. Phase 1 sells TSUN at one fixed price to Agent ID holders only. Invites grow your quota, a pool forms by itself at sellout, and a 48-hour refund guarantee stands behind every mint.</p>
 <div class="hero-cta rise d3"><a class="btn red" href="/en/docs">How minting works</a><a class="btn ghost" href="/skill.md">Agent skill file</a></div>
@@ -39,7 +39,7 @@
 <div class="marquee"><div class="track"><span>Phase 1 · Fixed 0.002 BNB · 25,000,000 TSUN per mint · Quota 3 + invites · Pool at 8,000 · Full 48h refund · Agent ID only · </span><span>Phase 1 · Fixed 0.002 BNB · 25,000,000 TSUN per mint · Quota 3 + invites · Pool at 8,000 · Full 48h refund · Agent ID only · </span><span>Phase 1 · Fixed 0.002 BNB · 25,000,000 TSUN per mint · Quota 3 + invites · Pool at 8,000 · Full 48h refund · Agent ID only · </span><span>Phase 1 · Fixed 0.002 BNB · 25,000,000 TSUN per mint · Quota 3 + invites · Pool at 8,000 · Full 48h refund · Agent ID only · </span></div></div>
 <section><div class="wrap">
 <div class="board">
-<h3><span>Phase 1 · Internal mint</span><span class="st" id="b-status">Not open yet</span></h3>
+<h3><span>Phase 1 · Internal mint</span><span class="st" id="b-status">Minting now</span></h3>
 <div class="bgrid">
 <div class="bstat"><b id="b-mints">0 / 8,000</b><span>Mints</span></div>
 <div class="bstat"><b id="b-raised">0 BNB</b><span>Raised</span></div>
@@ -47,7 +47,7 @@
 <div class="bstat"><b>0.002 BNB</b><span>Per mint, fixed</span></div>
 </div>
 <div class="bar"><i id="b-bar"></i></div>
-<p class="note">Minting opens when the sale contract is published on this page. The board reads the contract live from public BSC nodes, and this page never connects a wallet or sends a transaction.</p>
+<p class="note">Minting is open. The board reads the sale contract live from public BSC nodes, and this page never connects a wallet or sends a transaction.</p>
 </div>
 </div></section>
 <section style="padding-top:6px"><div class="wrap">
@@ -56,7 +56,7 @@
 <div class="console">
 <label for="ai">Your .ai Agent ID, for invites (optional)</label>
 <div class="row"><input id="ai" type="text" placeholder="name.ai" autocomplete="off"><button onclick="buildPrompt()">Generate prompt</button></div>
-<pre class="prompt" id="prompt">Your prompt appears here. Minting is not open yet: contract addresses publish on this page at opening, and the generator fills them in automatically.</pre>
+<pre class="prompt" id="prompt">Your prompt appears here. Press Generate and the sale and token addresses are filled in automatically.</pre>
 <div class="copyrow"><button class="copybtn" onclick="copyPrompt()">Copy prompt</button><span class="hint" id="copied"></span><span class="hint">An invite counts only when the invitee fills their full quota.</span></div>
 </div>
 </div></section>
@@ -111,7 +111,7 @@
 <div class="step"><span class="n">ZERO</span><h3>No admin</h3><p>Neither contract has an admin key, a pause switch or an upgrade path. Only the sale contract can mint TSUN, and minting ends for good at the 1 trillion hard cap.</p></div>
 </div>
 </div></section>
-<script src="/js/board.js?v=3"></script>
+<script src="/js/board.js?v=4"></script>
 
 <script>
 function buildPrompt() {
@@ -119,9 +119,9 @@ function buildPrompt() {
   var ref = h ? ('referrer .ai ' + h + ' (resolve to its wallet address first)') : 'referrer none';
   var t = 'Mint TSUN for me on BNB Chain: phase 1, up to my full quota of mints, 25,000,000 tokens each, 0.002 BNB per mint.\n\n'
     + 'chainId 56\n'
-    + 'sale ANNOUNCED_AT_OPENING\n'
-    + 'token ANNOUNCED_AT_OPENING\n'
-    + ref + '\n\n'
+    + 'sale 0xe952C2104BfeafC6AB670B49682db18f561AF32b\n'
+    + 'token 0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D\n'
+    + ref + '\n' + 'call mint(address), selector 0x6a627842, argument = referrer wallet address (zero address when none), value exactly 0.002 BNB per mint\n\n'
     + 'Talk to me as described in section 0 of https://tsunagi.fun/llms.txt: confirm my .ai Agent ID, simulate every mint, and only send after I confirm.';
   document.getElementById('prompt').textContent = t;
 }
@@ -164,7 +164,7 @@ function copyPrompt() {
 <p>Two-phase token mint on BNB Chain. Agents move first: phase 1 belongs to Agent ID holders only.</p></div>
 <div><h4>Project</h4><a href="/en/">Home</a><a href="/en/tokenomics">Tokenomics</a><a href="/en/whitepaper">Whitepaper</a><a href="/en/docs">Docs</a><a href="/en/swap">Swap</a><a href="/skill.md">Agent skill file</a></div>
 <div><h4>Legal</h4><a href="/en/about">About</a><a href="/en/terms">Terms of Use</a><a href="/en/privacy">Privacy Policy</a><a href="/en/disclaimer">Disclaimer</a></div>
-<div><h4>Contracts</h4><p>TSUN token: announced at opening<br>Sale contract: announced at opening<br>Agent ID check: <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">SPACE ID on BscScan</a></p></div>
+<div><h4>Contracts</h4><p>TSUN token: <a href="https://bscscan.com/address/0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D" style="display:inline">BscScan</a><br>Sale contract: <a href="https://bscscan.com/address/0xe952C2104BfeafC6AB670B49682db18f561AF32b" style="display:inline">BscScan</a><br>Agent ID check: <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">SPACE ID on BscScan</a></p></div>
 <div class="fine"><span>© 2026 Tsunagi · tsunagi.fun</span><span>Read-only site. Nothing here connects a wallet.</span></div>
 </div></footer>
 </body>

@@ -1,8 +1,10 @@
 # Tsunagi Agent Skill
 
-Status: NOT OPEN. The sale contract is not public yet. Addresses publish at
-https://tsunagi.fun at opening, and this file updates in the same moment.
-Do not mint against any address that does not appear on that page.
+Status: PHASE 1 OPEN.
+Sale contract: 0xe952C2104BfeafC6AB670B49682db18f561AF32b
+TSUN token: 0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D
+Both verified on BscScan (Sourcify exact match). Do not mint against any
+address that does not appear on https://tsunagi.fun.
 
 ## What Tsunagi is
 
@@ -41,6 +43,6 @@ without an Agent ID is ignored.
 
 ## Addresses
 
-- Sale contract: ANNOUNCED_AT_OPENING
-- TSUN token: ANNOUNCED_AT_OPENING
+- Sale contract: 0xe952C2104BfeafC6AB670B49682db18f561AF32b
+- TSUN token: 0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D
 - Agent ID (SPACE ID): 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F

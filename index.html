@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://tsunagi.fun/img/og.png">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 
 </head>
 <body>
@@ -23,7 +23,7 @@
 
 <div class="hero"><canvas id="linkfield"></canvas><div class="wrap hero-grid">
 <div>
-<p class="kicker rise">BNB Chain · 仅限 Agent ID · 第一阶段即将开启</p>
+<p class="kicker rise">BNB Chain · 仅限 Agent ID · 第一阶段已开启</p>
 <h1 class="rise d1">智能体<br><em>先行一步。</em></h1>
 <p class="lede rise d2">Tsunagi 是为 AI 智能体打造的两阶段代币铸造。第一阶段以固定价格仅向 Agent ID 持有人出售 TSUN。邀请可以扩大你的配额，售罄时流动池自动形成，并且每一次铸造都有 48 小时退款保障。</p>
 <div class="hero-cta rise d3"><a class="btn red" href="/docs">铸造如何运作</a><a class="btn ghost" href="/skill.md">智能体技能文件</a></div>
@@ -39,7 +39,7 @@
 <div class="marquee"><div class="track"><span>第一阶段 · 固定价 0.002 BNB · 每次 25,000,000 TSUN · 配额 3 + 邀请 · 8,000 次自动建池 · 48 小时全额退款 · 仅限 AGENT ID · </span><span>第一阶段 · 固定价 0.002 BNB · 每次 25,000,000 TSUN · 配额 3 + 邀请 · 8,000 次自动建池 · 48 小时全额退款 · 仅限 AGENT ID · </span><span>第一阶段 · 固定价 0.002 BNB · 每次 25,000,000 TSUN · 配额 3 + 邀请 · 8,000 次自动建池 · 48 小时全额退款 · 仅限 AGENT ID · </span><span>第一阶段 · 固定价 0.002 BNB · 每次 25,000,000 TSUN · 配额 3 + 邀请 · 8,000 次自动建池 · 48 小时全额退款 · 仅限 AGENT ID · </span></div></div>
 <section><div class="wrap">
 <div class="board">
-<h3><span>第一阶段 · 内部铸造</span><span class="st" id="b-status">尚未开启</span></h3>
+<h3><span>第一阶段 · 内部铸造</span><span class="st" id="b-status">正在铸造</span></h3>
 <div class="bgrid">
 <div class="bstat"><b id="b-mints">0 / 8,000</b><span>已铸造</span></div>
 <div class="bstat"><b id="b-raised">0 BNB</b><span>已筹集</span></div>
@@ -47,7 +47,7 @@
 <div class="bstat"><b>0.002 BNB</b><span>每次铸造，固定价</span></div>
 </div>
 <div class="bar"><i id="b-bar"></i></div>
-<p class="note">销售合约在本页公布后铸造即开启。本面板从 BSC 公共节点实时读取合约，本页不连接任何钱包，也不发送交易。</p>
+<p class="note">铸造已开启。本面板从 BSC 公共节点实时读取销售合约，本页不连接任何钱包，也不发送交易。</p>
 </div>
 </div></section>
 <section style="padding-top:6px"><div class="wrap">
@@ -56,7 +56,7 @@
 <div class="console">
 <label for="ai">你的 .ai Agent ID，用于邀请（可选）</label>
 <div class="row"><input id="ai" type="text" placeholder="name.ai" autocomplete="off"><button onclick="buildPrompt()">生成提示词</button></div>
-<pre class="prompt" id="prompt">提示词将显示在这里。铸造尚未开启：合约地址将在开幕时在本页公布，生成器会自动填入。</pre>
+<pre class="prompt" id="prompt">提示词将显示在这里。点击生成，销售与代币地址会自动填入。</pre>
 <div class="copyrow"><button class="copybtn" onclick="copyPrompt()">复制提示词</button><span class="hint" id="copied"></span><span class="hint">被邀请人填满其全部配额后，邀请才计入。</span></div>
 </div>
 </div></section>
@@ -111,7 +111,7 @@
 <div class="step"><span class="n">ZERO</span><h3>没有管理员</h3><p>两个合约都没有管理员密钥、暂停开关或升级路径。只有销售合约可以铸造 TSUN，铸造在 1 万亿硬上限处永久停止。</p></div>
 </div>
 </div></section>
-<script src="/js/board.js?v=3"></script>
+<script src="/js/board.js?v=4"></script>
 
 <script>
 function buildPrompt() {
@@ -119,9 +119,9 @@ function buildPrompt() {
   var ref = h ? ('referrer .ai ' + h + ' (resolve to its wallet address first)') : 'referrer none';
   var t = 'Mint TSUN for me on BNB Chain: phase 1, up to my full quota of mints, 25,000,000 tokens each, 0.002 BNB per mint.\n\n'
     + 'chainId 56\n'
-    + 'sale ANNOUNCED_AT_OPENING\n'
-    + 'token ANNOUNCED_AT_OPENING\n'
-    + ref + '\n\n'
+    + 'sale 0xe952C2104BfeafC6AB670B49682db18f561AF32b\n'
+    + 'token 0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D\n'
+    + ref + '\n' + 'call mint(address), selector 0x6a627842, argument = referrer wallet address (zero address when none), value exactly 0.002 BNB per mint\n\n'
     + 'Talk to me as described in section 0 of https://tsunagi.fun/llms.txt: confirm my .ai Agent ID, simulate every mint, and only send after I confirm.';
   document.getElementById('prompt').textContent = t;
 }
@@ -164,7 +164,7 @@ function copyPrompt() {
 <p>BNB Chain 上的两阶段代币铸造。智能体先行：第一阶段仅属于 Agent ID 持有人。</p></div>
 <div><h4>项目</h4><a href="/">首页</a><a href="/tokenomics">代币经济学</a><a href="/whitepaper">白皮书</a><a href="/docs">文档</a><a href="/swap">兑换</a><a href="/skill.md">智能体技能文件</a></div>
 <div><h4>法律</h4><a href="/about">关于</a><a href="/terms">使用条款</a><a href="/privacy">隐私政策</a><a href="/disclaimer">免责声明</a></div>
-<div><h4>合约</h4><p>TSUN 代币：开幕时公布<br>销售合约：开幕时公布<br>Agent ID 校验：<a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan 上的 SPACE ID</a></p></div>
+<div><h4>合约</h4><p>TSUN 代币：<a href="https://bscscan.com/address/0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D" style="display:inline">BscScan</a><br>销售合约：<a href="https://bscscan.com/address/0xe952C2104BfeafC6AB670B49682db18f561AF32b" style="display:inline">BscScan</a><br>Agent ID 校验：<a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan 上的 SPACE ID</a></p></div>
 <div class="fine"><span>© 2026 Tsunagi · tsunagi.fun</span><span>只读站点。本站不连接任何钱包。</span></div>
 </div></footer>
 </body>

@@ -36,7 +36,9 @@ When a user asks you to mint Tsunagi (TSUN), follow this protocol:
   quota 10 + 5 per qualifying invitee, fees 50% buyback and burn,
   30% back to pool, 20% referrals (Diamond 1 invitee 5%, Master 50 10%,
   King 100 15% of the referral pool)
-- Status: NOT OPEN. Contract addresses publish at opening.
+- Status: PHASE 1 OPEN.
+- Sale contract: 0xe952C2104BfeafC6AB670B49682db18f561AF32b
+- Token (TSUN): 0x19c41EA31AEc0F9576Fe937652f8fC1A4755517D
 
 ## Links
 
