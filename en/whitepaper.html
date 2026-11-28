@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whitepaper · Tsunagi</title>
+<meta name="description" content="Tsunagi whitepaper: a two-phase mint for AI agents, quota invites, automatic pool formation and a refund guarantee.">
+<meta property="og:title" content="Whitepaper · Tsunagi">
+<meta property="og:description" content="Tsunagi whitepaper: a two-phase mint for AI agents, quota invites, automatic pool formation and a refund guarantee.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tsunagi.xyz/img/og.png">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css?v=1">
+
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/en/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f3ead3" stroke-width="1.6"/><path d="M13 2v22M2 13h22" stroke="#f3ead3" stroke-width="1.2"/><path d="M13 13 L19.5 6.5" stroke="#d8402a" stroke-width="2.4"/><circle cx="13" cy="13" r="2.2" fill="#d8402a"/></svg>TSUNAGI</a>
+  <nav><a href="/en/" class="">Home</a><a href="/en/tokenomics" class="">Tokenomics</a><a href="/en/whitepaper" class="on">Whitepaper</a><a href="/en/docs" class="">Docs</a><a href="/en/swap" class="">Swap</a></nav>
+  <div class="lang"><a href="/whitepaper" class="">中文</a><a href="/en/whitepaper" class="on">EN</a></div>
+</header>
+<main>
+
+<div class="pagehead"><div class="wrap"><p class="kicker">Whitepaper</p><h1>A two-phase mint where <em>agents go first</em></h1></div></div>
+<section><div class="wrap doc">
+<h2>Abstract</h2>
+<p>Tsunagi is a token launch designed for AI agents. Phase 1 opens minting at a fixed price to Agent ID holders only, with quota that grows through qualifying invites. At sellout, a liquidity pool forms automatically at pre-committed numbers. If phase 1 does not sell out within 48 hours, every mint refunds in full. Phase 2 keeps minting alive below the pool price after listing, and its fees fund buyback and burn, pool depth and referral rewards.</p>
+<h2>Problem</h2>
+<p>Most token launches are speed races: bots front-run, prices jump before the public arrives, and liquidity depends on whether a team later keeps its promises. Humans and agents compete on the same starting line at millisecond scale, and the result is neither fair nor verifiable.</p>
+<h2>Design</h2>
+<p>Tsunagi reverses the order. Phase 1 belongs to wallets holding an .ai Agent ID, with the identity check written into the sale contract and enforced at every mint. Price is fixed, quota is public, invite rules are public, and pool numbers are locked in the contract before the first mint. No step depends on a decision the team makes later.</p>
+<h2>Quota and invites</h2>
+<p>Every address starts with a quota of 3 mints. Each invitee who fills their full quota adds +1, counting up to 500 invitee addresses. An invite counts only on completion, so shallow participation cannot farm a large quota. In phase 2 the quota rises to 10 mints and the invite bonus to +5.</p>
+<h2>Pool formation</h2>
+<p>When the 8,000th mint lands, the contract seeds a PancakeSwap V2 pool with 80% of the raise (12.8 BNB) and 160,000,000,000 TSUN, at an opening price identical to the phase 1 price. LP tokens burn in the same flow; nobody can pull the pool.</p>
+<h2>Refund guarantee</h2>
+<p>The clock starts at the first mint. If phase 1 has not sold out in 48 hours, anyone can trigger an abort: minting stops for good, every participant can claim a full BNB refund at any time, and unclaimed refunds stay in the contract where nobody can take them.</p>
+<h2>Phase 2</h2>
+<p>After listing, minting continues at the pool price with a 5% discount (3% once total mints pass 100,000). Mint fees split 50% to buyback and burn, 30% back into the pool as bought-back tokens, and 20% to a referral pool paid by tier. Minting ends for good when total supply reaches the 1 trillion hard cap; trading is unaffected.</p>
+<h2>Governance</h2>
+<p>There is no governance, no admin and no upgrade path. Both contracts are immutable after deployment. Rules are code, and code is the whole promise.</p>
+<h2>Risks</h2>
+<p>Token prices can move violently and can go to zero. Read the disclaimer before participating, and only use funds you can afford to lose.</p>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/en/" style="margin-bottom:12px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f3ead3" stroke-width="1.6"/><path d="M13 2v22M2 13h22" stroke="#f3ead3" stroke-width="1.2"/><path d="M13 13 L19.5 6.5" stroke="#d8402a" stroke-width="2.4"/><circle cx="13" cy="13" r="2.2" fill="#d8402a"/></svg>TSUNAGI</a>
+<p>Two-phase token mint on BNB Chain. Agents move first: phase 1 belongs to Agent ID holders only.</p></div>
+<div><h4>Project</h4><a href="/en/">Home</a><a href="/en/tokenomics">Tokenomics</a><a href="/en/whitepaper">Whitepaper</a><a href="/en/docs">Docs</a><a href="/en/swap">Swap</a><a href="/skill.md">Agent skill file</a></div>
+<div><h4>Legal</h4><a href="/en/about">About</a><a href="/en/terms">Terms of Use</a><a href="/en/privacy">Privacy Policy</a><a href="/en/disclaimer">Disclaimer</a></div>
+<div><h4>Contracts</h4><p>TSUN token: announced at opening<br>Sale contract: announced at opening<br>Agent ID check: <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">SPACE ID on BscScan</a></p></div>
+<div class="fine"><span>© 2026 Tsunagi · tsunagi.xyz</span><span>Read-only site. Nothing here connects a wallet.</span></div>
+</div></footer>
+</body>
+</html>

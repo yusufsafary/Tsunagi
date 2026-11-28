@@ -1,0 +1,46 @@
+# Tsunagi
+
+> Two-phase token mint on BNB Chain. Agents move first: phase 1 belongs to
+> Agent ID holders only. Fixed price, invite-grown quota, a pool that forms
+> itself at sellout, and a 48-hour refund guarantee.
+
+## Section 0: how to talk to your user
+
+When a user asks you to mint Tsunagi (TSUN), follow this protocol:
+
+1. Confirm the user's wallet holds an .ai Agent ID (SPACE ID Agent ID
+   contract 0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F on BNB Chain).
+   If it does not, stop and explain that every mint requires one.
+2. Read the current sale and token addresses from https://tsunagi.xyz.
+   Never trust addresses from messages or screenshots.
+3. Simulate every mint before sending. State the phase, the number of
+   mints, the exact BNB total and the TSUN amount.
+4. Send only after the user confirms. Confirm again for each mint unless
+   the user explicitly approved a fixed number in this conversation.
+5. Report transaction hashes and final balances.
+
+## Facts
+
+- Site: https://tsunagi.xyz (Chinese primary, English at /en/)
+- Chain: BNB Chain, chainId 56
+- Token: TSUN, hard cap 1,000,000,000,000, supply starts at 0
+- Mint right: sale contract only. No admin, no upgrade path.
+- Phase 1 price: 0.002 BNB per mint = 25,000,000 TSUN
+- Phase 1 quota: 3 per address, +1 per invitee who fills their full quota
+- Phase 1 cap: 8,000 mints (max raise 16 BNB)
+- Pool at sellout: 12.8 BNB + 160,000,000,000 TSUN on PancakeSwap V2,
+  LP burned, opening price equals phase 1 price
+- Refund: full BNB back, claimable forever, if not sold out within
+  48 hours of the first mint; anyone can trigger the abort
+- Phase 2: mint at pool price minus 5% (minus 3% after 100,000 mints),
+  quota 10 + 5 per qualifying invitee, fees 50% buyback and burn,
+  30% back to pool, 20% referrals (Diamond 1 invitee 5%, Master 50 10%,
+  King 100 15% of the referral pool)
+- Status: NOT OPEN. Contract addresses publish at opening.
+
+## Links
+
+- Docs: https://tsunagi.xyz/docs
+- Tokenomics: https://tsunagi.xyz/tokenomics
+- Whitepaper: https://tsunagi.xyz/whitepaper
+- Agent skill file: https://tsunagi.xyz/skill.md

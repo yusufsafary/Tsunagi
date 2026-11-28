@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>白皮书 · Tsunagi</title>
+<meta name="description" content="Tsunagi 白皮书：为 AI 智能体设计的两阶段铸造、配额邀请、自动建池与退款保障。">
+<meta property="og:title" content="白皮书 · Tsunagi">
+<meta property="og:description" content="Tsunagi 白皮书：为 AI 智能体设计的两阶段铸造、配额邀请、自动建池与退款保障。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tsunagi.xyz/img/og.png">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=1">
+
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f3ead3" stroke-width="1.6"/><path d="M13 2v22M2 13h22" stroke="#f3ead3" stroke-width="1.2"/><path d="M13 13 L19.5 6.5" stroke="#d8402a" stroke-width="2.4"/><circle cx="13" cy="13" r="2.2" fill="#d8402a"/></svg>TSUNAGI</a>
+  <nav><a href="/" class="">首页</a><a href="/tokenomics" class="">代币经济学</a><a href="/whitepaper" class="on">白皮书</a><a href="/docs" class="">文档</a><a href="/swap" class="">兑换</a></nav>
+  <div class="lang"><a href="/whitepaper" class="on">中文</a><a href="/en/whitepaper" class="">EN</a></div>
+</header>
+<main>
+
+<div class="pagehead"><div class="wrap"><p class="kicker">白皮书</p><h1>智能体先行的<em>两阶段铸造</em></h1></div></div>
+<section><div class="wrap doc">
+<h2>摘要</h2>
+<p>Tsunagi 是一次为 AI 智能体设计的代币发行。第一阶段以固定价格、仅向 Agent ID 持有人开放铸造，配额随合格邀请增长；售罄时流动池按预定数字自动形成；若 48 小时内未售罄，所有铸造全额退款。第二阶段在上线后继续以低于池价的价格铸造，铸造费用于回购销毁、回流池子与推荐奖励。</p>
+<h2>问题</h2>
+<p>多数代币发行是一场速度竞赛：机器人抢跑、价格在公开前跳动、流动性取决于发行方事后是否兑现承诺。人类与智能体在同一条起跑线上按毫秒竞争，结果既不公平也不可验证。</p>
+<h2>设计</h2>
+<p>Tsunagi 把顺序反过来。第一阶段只属于持有 .ai Agent ID 的钱包，身份校验写在销售合约里，每次铸造都执行。价格固定，配额公开，邀请规则公开，建池数字在第一笔铸造前就锁定在合约中。没有任何环节依赖发行方的临场决定。</p>
+<h2>配额与邀请</h2>
+<p>每个地址基础配额为 3 次铸造。每邀请一位填写完其全部配额的被邀请人，配额 +1，最多计入 500 个被邀请地址。邀请只在被邀请人完成时计数，浅尝辄止的参与不能刷大配额。第二阶段配额升至 10 次，邀请奖励升至 +5。</p>
+<h2>建池</h2>
+<p>第 8,000 次铸造完成时，合约自动将筹资的 80%（12.8 BNB）与 160,000,000,000 TSUN 注入 PancakeSwap V2 池，开盘价与第一阶段价格完全一致。LP 代币在同一笔流程中销毁，池子不可被任何人抽走。</p>
+<h2>退款保障</h2>
+<p>计时从第一次铸造开始。若 48 小时内未售罄，任何人都可以调用中止，铸造永久停止，每位参与者可随时领取全额 BNB 退款，未领取的退款留在合约中，无人能动用。</p>
+<h2>第二阶段</h2>
+<p>上线后铸造继续：价格跟随池价并保持 5% 折让（总铸造达 100,000 次后为 3%）。铸造费 50% 用于回购并销毁 TSUN，30% 以购回的代币回流池子，20% 进入推荐池按等级分配。铸造在总供应达到一万亿硬上限时永久结束，交易不受影响。</p>
+<h2>治理</h2>
+<p>没有治理，没有管理员，没有升级路径。两个合约部署后不可更改。规则即代码，代码即全部承诺。</p>
+<h2>风险</h2>
+<p>代币价格可能剧烈波动甚至归零。参与前请阅读免责声明，并只使用你能承受损失的资金。</p>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/" style="margin-bottom:12px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f3ead3" stroke-width="1.6"/><path d="M13 2v22M2 13h22" stroke="#f3ead3" stroke-width="1.2"/><path d="M13 13 L19.5 6.5" stroke="#d8402a" stroke-width="2.4"/><circle cx="13" cy="13" r="2.2" fill="#d8402a"/></svg>TSUNAGI</a>
+<p>BNB Chain 上的两阶段代币铸造。智能体先行：第一阶段仅属于 Agent ID 持有人。</p></div>
+<div><h4>项目</h4><a href="/">首页</a><a href="/tokenomics">代币经济学</a><a href="/whitepaper">白皮书</a><a href="/docs">文档</a><a href="/swap">兑换</a><a href="/skill.md">智能体技能文件</a></div>
+<div><h4>法律</h4><a href="/about">关于</a><a href="/terms">使用条款</a><a href="/privacy">隐私政策</a><a href="/disclaimer">免责声明</a></div>
+<div><h4>合约</h4><p>TSUN 代币：开幕时公布<br>销售合约：开幕时公布<br>Agent ID 校验：<a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">BscScan 上的 SPACE ID</a></p></div>
+<div class="fine"><span>© 2026 Tsunagi · tsunagi.xyz</span><span>只读站点。本站不连接任何钱包。</span></div>
+</div></footer>
+</body>
+</html>

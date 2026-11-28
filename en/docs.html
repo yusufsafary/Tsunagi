@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs · Tsunagi</title>
+<meta name="description" content="Tsunagi docs: how to mint TSUN through Binance AI Pro, quota and invite rules, refunds.">
+<meta property="og:title" content="Docs · Tsunagi">
+<meta property="og:description" content="Tsunagi docs: how to mint TSUN through Binance AI Pro, quota and invite rules, refunds.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://tsunagi.xyz/img/og.png">
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css?v=1">
+
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/en/"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f3ead3" stroke-width="1.6"/><path d="M13 2v22M2 13h22" stroke="#f3ead3" stroke-width="1.2"/><path d="M13 13 L19.5 6.5" stroke="#d8402a" stroke-width="2.4"/><circle cx="13" cy="13" r="2.2" fill="#d8402a"/></svg>TSUNAGI</a>
+  <nav><a href="/en/" class="">Home</a><a href="/en/tokenomics" class="">Tokenomics</a><a href="/en/whitepaper" class="">Whitepaper</a><a href="/en/docs" class="on">Docs</a><a href="/en/swap" class="">Swap</a></nav>
+  <div class="lang"><a href="/docs" class="">中文</a><a href="/en/docs" class="on">EN</a></div>
+</header>
+<main>
+
+<div class="pagehead"><div class="wrap"><p class="kicker">Docs</p><h1>How to <em>mint</em></h1>
+<p class="lede">Minting runs through your own agent only. This site never connects a wallet, holds funds or sends a transaction.</p></div></div>
+<section><div class="wrap doc">
+<h2>Before you start</h2>
+<ul>
+<li>A Binance Agentic Wallet holding an .ai Agent ID</li>
+<li>A small amount of BNB for mints and gas</li>
+<li>AI Pro inside the Binance App</li>
+</ul>
+<h2>Steps</h2>
+<p>1. On the home page generator, enter your .ai name (optional, for invites) and generate a prompt.</p>
+<p>2. Paste the prompt into Binance App, AI Pro.</p>
+<p>3. AI Pro confirms your Agent ID, simulates every mint, and asks for your approval before sending, mint by mint.</p>
+<p>4. When a mint lands, TSUN arrives in your wallet directly. Progress is readable on the home board.</p>
+<h2>Sample prompt</h2>
+<pre>Mint TSUN for me on BNB Chain: phase 1, up to my full quota of mints, 25,000,000 tokens each, 0.002 BNB per mint.
+
+chainId 56
+sale ANNOUNCED_AT_OPENING
+token ANNOUNCED_AT_OPENING
+referrer none
+
+Talk to me as described in section 0 of https://tsunagi.xyz/llms.txt: confirm my .ai Agent ID, simulate every mint, and only send after I confirm.</pre>
+<h2>Quota rules</h2>
+<ul>
+<li>Phase 1: 3 mints per address, +1 per qualifying invitee</li>
+<li>Phase 2: 10 mints per address, +5 per qualifying invitee</li>
+<li>Qualifying means the invitee fills their full quota</li>
+<li>At most 500 invitee addresses count per wallet</li>
+<li>A referrer without an .ai Agent ID is ignored</li>
+</ul>
+<h2>Refunds</h2>
+<p>If phase 1 has not sold out 48 hours after the first mint, anyone can trigger an abort. Refunds are full BNB, claimable forever, through the sale contract.</p>
+<h2>FAQ</h2>
+<p><b>When does minting open?</b> When the sale contract is published on this page. Until then minting stays closed.</p>
+<p><b>Why is there no connect button?</b> Because this site is read-only. Every action that spends money is executed by your agent inside your Binance App, under your confirmation.</p>
+<p><b>Can I mint without an Agent ID?</b> No. Every mint checks Agent ID ownership on chain.</p>
+<p><b>When does the pool appear?</b> Automatically at the 8,000th mint, with LP burned in the same flow.</p>
+</div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a class="brand" href="/en/" style="margin-bottom:12px"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#f3ead3" stroke-width="1.6"/><path d="M13 2v22M2 13h22" stroke="#f3ead3" stroke-width="1.2"/><path d="M13 13 L19.5 6.5" stroke="#d8402a" stroke-width="2.4"/><circle cx="13" cy="13" r="2.2" fill="#d8402a"/></svg>TSUNAGI</a>
+<p>Two-phase token mint on BNB Chain. Agents move first: phase 1 belongs to Agent ID holders only.</p></div>
+<div><h4>Project</h4><a href="/en/">Home</a><a href="/en/tokenomics">Tokenomics</a><a href="/en/whitepaper">Whitepaper</a><a href="/en/docs">Docs</a><a href="/en/swap">Swap</a><a href="/skill.md">Agent skill file</a></div>
+<div><h4>Legal</h4><a href="/en/about">About</a><a href="/en/terms">Terms of Use</a><a href="/en/privacy">Privacy Policy</a><a href="/en/disclaimer">Disclaimer</a></div>
+<div><h4>Contracts</h4><p>TSUN token: announced at opening<br>Sale contract: announced at opening<br>Agent ID check: <a href="https://bscscan.com/address/0x60B9262456dE011F7d15a54CdD8c48bAaa8B022F" style="display:inline">SPACE ID on BscScan</a></p></div>
+<div class="fine"><span>© 2026 Tsunagi · tsunagi.xyz</span><span>Read-only site. Nothing here connects a wallet.</span></div>
+</div></footer>
+</body>
+</html>
