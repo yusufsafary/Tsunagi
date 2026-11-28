@@ -159,3 +159,13 @@ linear-gradient(90deg,rgba(243,234,211,.05) 1px,transparent 1px);background-size
 @media (prefers-reduced-motion: reduce){
 .needle,.ring2,.marquee .track,.bar i::after,.rise{animation:none}
 }
+
+/* --- v3 mobile hero cleanup --- */
+.dialbox{padding-bottom:30px}
+.dialcap{bottom:2px}
+@media (max-width:900px){
+#linkfield{height:336px;opacity:.5}
+.kicker::before{display:none}
+.kicker{line-height:1.55}
+.dialbox{width:228px}
+}
