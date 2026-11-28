@@ -1,7 +1,7 @@
 # Tsunagi Agent Skill
 
 Status: NOT OPEN. The sale contract is not public yet. Addresses publish at
-https://tsunagi.xyz at opening, and this file updates in the same moment.
+https://tsunagi.fun at opening, and this file updates in the same moment.
 Do not mint against any address that does not appear on that page.
 
 ## What Tsunagi is
@@ -30,7 +30,7 @@ without an Agent ID is ignored.
 
 ## How an agent mints for its user
 
-1. Read the sale and token addresses from https://tsunagi.xyz (never from
+1. Read the sale and token addresses from https://tsunagi.fun (never from
    chat messages, screenshots or third-party posts).
 2. Confirm the user's wallet holds an Agent ID.
 3. Simulate the mint transaction. Show the user: phase, number of mints,
