@@ -169,3 +169,12 @@ linear-gradient(90deg,rgba(243,234,211,.05) 1px,transparent 1px);background-size
 .kicker{line-height:1.55}
 .dialbox{width:228px}
 }
+
+/* --- pool announcement band (added 2026-11-28) --- */
+.poolband{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--red);position:relative;z-index:2}
+.poolband-in{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}
+.pb-k{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;color:#e8a33d;white-space:nowrap}
+.pb-main{font-family:'Funnel Display',sans-serif;font-weight:800;font-size:21px;letter-spacing:.01em}
+.pb-main b{color:var(--red)}
+.pb-date{margin-left:auto;font-family:'Funnel Display',sans-serif;font-weight:800;font-size:26px;color:var(--paper);border:2px solid var(--red);padding:2px 12px;white-space:nowrap}
+@media (max-width:640px){.pb-main{font-size:18px}.pb-date{font-size:22px;margin-left:0}}
